@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ produto.nome }} — Pão &amp; Prosa{% endblock %}
+{% block content %}
+<section class="product-detail container">
+    <div class="product-detail-image">
+        {% if produto.imagem %}<img src="{% static produto.imagem %}" alt="{{ produto.nome }}">{% else %}<img src="{% static 'img/hero.jpg' %}" alt="{{ produto.nome }}">{% endif %}
+    </div>
+    <div class="product-detail-info">
+        <p class="section-eyebrow">{{ produto.categoria.nome }}</p>
+        <h1>{{ produto.nome }}</h1>
+        <p class="detail-price">R$ {{ produto.preco|floatformat:2 }}</p>
+        <p>{{ produto.descricao|default:"Produto preparado com carinho pela Pão &amp; Prosa." }}</p>
+        {% if produto.disponivel %}
+        <form method="post" action="{% url 'pedidos:adicionar_carrinho' produto.pk %}" class="detail-cart-form">
+            {% csrf_token %}
+            <label>Quantidade <input type="number" name="quantidade" value="1" min="1" max="99"></label>
+            <button class="button button-primary" type="submit">Adicionar ao carrinho</button>
+        </form>
+        {% else %}<p>Produto indisponível no momento.</p>{% endif %}
+        <a class="back-link" href="{% url 'produtos:cardapio' %}">Voltar ao cardápio</a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Contato — Pão &amp; Prosa{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div class="container">
+        <p class="section-eyebrow">CONTATO</p>
+        <h1>Vamos conversar?</h1>
+        <p>Estamos aqui para ajudar. Entre em contato conosco ou envie sua mensagem.</p>
+    </div>
+</section>
+<section class="contact-section container">
+    <div class="contact-grid">
+        <aside class="contact-info">
+            <h2>Informações</h2>
+            <div class="contact-card"><span>Telefone</span><strong>{{ contato_info.telefone }}</strong></div>
+            <div class="contact-card"><span>WhatsApp</span><a href="https://wa.me/{{ contato_info.whatsapp }}" target="_blank" rel="noopener">{{ contato_info.whatsapp_exibido }}</a></div>
+            <div class="contact-card"><span>E-mail</span><a href="mailto:{{ contato_info.email }}">{{ contato_info.email }}</a></div>
+            <div class="contact-card"><span>Endereço</span><strong>{{ contato_info.endereco }}</strong></div>
+            <div class="contact-card"><span>Horário</span><strong>{{ contato_info.horario }}</strong></div>
+        </aside>
+        <div class="contact-form-wrap">
+            <h2>Envie sua mensagem</h2>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="form-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+                {% endfor %}
+                <button class="button button-primary" type="submit">Enviar mensagem</button>
+            </form>
+        </div>
+    </div>
+    <div class="location-placeholder">
+        <div><p class="section-eyebrow">LOCALIZAÇÃO</p><h2>Nossa padaria</h2><p>Local fictício configurável: {{ contato_info.endereco }}</p></div>
+    </div>
+</section>
+{% endblock %}

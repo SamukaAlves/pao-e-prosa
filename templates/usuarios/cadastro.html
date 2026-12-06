@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Cadastrar — Pão &amp; Prosa{% endblock %}
+{% block content %}
+<section class="auth-page">
+    <div class="auth-layout container">
+        <aside class="auth-visual">
+            <div class="auth-visual-copy signup-copy"><p>PÃO &amp; PROSA</p><h2>Sabores, tradições e bons momentos.</h2></div>
+        </aside>
+        <div class="auth-form-wrap">
+            <div class="auth-form-content">
+                <a class="auth-brand" href="{% url 'core:home' %}">Pão <i>&amp;</i> Prosa</a>
+                <p class="section-eyebrow">CRIAR CONTA</p>
+                <h1>Vamos começar</h1>
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="form-field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.name == 'password1' %}
+                        <p class="password-hint" role="note">Dica de segurança: use uma senha longa e difícil de adivinhar. Evite palavras comuns e dados pessoais, como seu nome ou e-mail.</p>
+                        {% endif %}
+                        {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        {% if field.name == 'password2' %}
+                        {% for error in form.non_field_errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    <button class="button button-primary auth-submit" type="submit">Criar minha conta</button>
+                </form>
+                <p class="auth-link">Já possui uma conta? <a href="{% url 'usuarios:login' %}">Entrar</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

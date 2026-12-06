@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Cardápio — Pão &amp; Prosa{% endblock %}
+{% block content %}
+<section class="page-heading menu-heading">
+    <div class="container">
+        <p class="section-eyebrow">NOSSO CARDÁPIO</p>
+        <h1>Descubra nossos sabores</h1>
+        <p>Descubra sabores preparados com carinho para deixar seu dia ainda melhor.</p>
+    </div>
+</section>
+<section class="catalog-section container">
+    <form class="catalog-controls" method="get">
+        <label class="search-field">
+            <span class="visually-hidden">Pesquisar produtos</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+            <input type="search" name="q" value="{{ busca }}" placeholder="Qual delícia você está procurando?">
+        </label>
+        <label>
+            <span class="visually-hidden">Ordenar produtos</span>
+            <select name="ordenar">
+                <option value="">Mais relevantes</option>
+                <option value="preco_menor" {% if ordenacao == 'preco_menor' %}selected{% endif %}>Menor preço</option>
+                <option value="preco_maior" {% if ordenacao == 'preco_maior' %}selected{% endif %}>Maior preço</option>
+                <option value="nome" {% if ordenacao == 'nome' %}selected{% endif %}>Ordem alfabética</option>
+            </select>
+        </label>
+        {% if categoria_id %}<input type="hidden" name="categoria" value="{{ categoria_id }}">{% endif %}
+        <button class="button button-primary catalog-search-button" type="submit">Buscar</button>
+    </form>
+    <nav class="category-tabs" aria-label="Categorias do cardápio">
+        <a class="{% if not categoria_id %}active{% endif %}" href="{% url 'produtos:cardapio' %}{% if busca %}?q={{ busca|urlencode }}{% if ordenacao %}&amp;ordenar={{ ordenacao }}{% endif %}{% elif ordenacao %}?ordenar={{ ordenacao }}{% endif %}">Todos</a>
+        {% for categoria in categorias %}
+        <a class="{% if categoria_id == categoria.pk|stringformat:'s' %}active{% endif %}" href="{% url 'produtos:cardapio' %}?categoria={{ categoria.pk }}{% if busca %}&amp;q={{ busca|urlencode }}{% endif %}{% if ordenacao %}&amp;ordenar={{ ordenacao }}{% endif %}">{{ categoria.nome }}</a>
+        {% endfor %}
+    </nav>
+    {% if produtos %}
+    <div class="product-grid">
+        {% for produto in produtos %}
+        <article class="product-card">
+            <a class="product-image" href="{% url 'produtos:detalhe' produto.pk %}">
+                {% if produto.imagem %}
+                <img src="{% static produto.imagem %}" alt="{{ produto.nome }}">
+                {% else %}
+                <img src="{% static 'img/hero.jpg' %}" alt="{{ produto.nome }}">
+                {% endif %}
+            </a>
+            <div class="product-card-body">
+                <span class="product-category">{{ produto.categoria.nome }}</span>
+                <h2><a href="{% url 'produtos:detalhe' produto.pk %}">{{ produto.nome }}</a></h2>
+                <p>{{ produto.descricao|truncatechars:80 }}</p>
+                <div class="product-card-footer">
+                    <strong>R$ {{ produto.preco|floatformat:2 }}</strong>
+                    <form method="post" action="{% url 'pedidos:adicionar_carrinho' produto.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="quantidade" value="1">
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <button type="submit" class="add-cart-button" aria-label="Adicionar {{ produto.nome }} ao carrinho">Adicionar</button>
+                    </form>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h2>Nenhum produto encontrado</h2>
+        <p>Tente outra pesquisa ou escolha uma categoria diferente.</p>
+        <a class="button button-primary" href="{% url 'produtos:cardapio' %}">Ver todos os produtos</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

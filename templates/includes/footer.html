@@ -1,0 +1,21 @@
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div>
+            <a class="footer-brand" href="{% url 'core:home' %}">Pão <i>&amp;</i> Prosa</a>
+            <p>Pães artesanais, salgados fresquinhos e momentos especiais todos os dias.</p>
+        </div>
+        <div>
+            <h2>Links</h2>
+            <a href="{% url 'produtos:cardapio' %}">Cardápio</a>
+            <a href="{% url 'core:sobre' %}">Sobre nós</a>
+            <a href="{% url 'core:contato' %}">Contato</a>
+        </div>
+        <div>
+            <h2>Horário</h2>
+            <p>Segunda a sábado<br>6h às 20h</p>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <p>&copy; {% now "Y" %} Pão &amp; Prosa. Todos os direitos reservados.</p>
+    </div>
+</footer>

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Pão &amp; Prosa — Pães fresquinhos todos os dias{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-bg" role="img" aria-label="Balcão da padaria Pão &amp; Prosa"></div>
+    <div class="container hero-content">
+        <p class="eyebrow">PADARIA ARTESANAL</p>
+        <h1>Seu pão favorito,<br><em>sem filas e sem complicação.</em></h1>
+        <p class="hero-subtitle">Peça online, escolha seus produtos favoritos e receba em casa ou retire fresquinho na padaria.</p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="{% url 'produtos:cardapio' %}">Conheça nosso cardápio</a>
+            <a class="button button-secondary" href="{% url 'produtos:cardapio' %}">Fazer meu pedido</a>
+        </div>
+    </div>
+</section>
+
+<section class="home-section">
+    <div class="container">
+        <p class="section-eyebrow">NOSSAS CATEGORIAS</p>
+        <h2>Escolha o que combina com seu dia</h2>
+        <div class="category-grid">
+            <a class="category-card" href="{% url 'produtos:cardapio' %}?categoria=paes">
+                <img src="{% static 'img/produtos/pao-frances.jpg' %}" alt="Pães frescos">
+                <span>Pães</span>
+            </a>
+            <a class="category-card" href="{% url 'produtos:cardapio' %}?categoria=bolos">
+                <img src="{% static 'img/produtos/bolo-de-cenoura.jpg' %}" alt="Bolos">
+                <span>Bolos</span>
+            </a>
+            <a class="category-card" href="{% url 'produtos:cardapio' %}?categoria=salgados">
+                <img src="{% static 'img/produtos/coxinha.jpg' %}" alt="Salgados">
+                <span>Salgados</span>
+            </a>
+            <a class="category-card" href="{% url 'produtos:cardapio' %}?categoria=doces">
+                <img src="{% static 'img/produtos/brigadeiro.jpg' %}" alt="Doces">
+                <span>Doces</span>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

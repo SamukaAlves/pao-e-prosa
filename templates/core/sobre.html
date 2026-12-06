@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Sobre nós — Pão &amp; Prosa{% endblock %}
+{% block content %}
+<section class="institutional-hero">
+    <div class="institutional-hero-bg"></div>
+    <div class="container institutional-hero-content">
+        <p class="eyebrow">SOBRE O PÃO &amp; PROSA</p>
+        <h1>Mais do que uma padaria,<br><em>um lugar de bons momentos.</em></h1>
+        <p>Tradição, carinho e sabor em cada detalhe.</p>
+    </div>
+</section>
+<section class="institutional-section container">
+    <div class="history-grid">
+        <div class="history-image"><img src="{% static 'img/hero.jpg' %}" alt="Ambiente acolhedor da padaria"></div>
+        <div class="history-copy">
+            <p class="section-eyebrow">NOSSA HISTÓRIA</p>
+            <h2>Preparar bem é cuidar de pessoas.</h2>
+            <p>A Pão &amp; Prosa nasceu da vontade de transformar momentos simples em experiências especiais. Acreditamos que o aroma do pão quentinho, o sabor de um bom café e o carinho em cada preparo fazem parte das melhores lembranças do dia a dia.</p>
+            <p>Nossa missão é oferecer produtos de qualidade, preparados com dedicação, mantendo a tradição de uma boa padaria e acompanhando as facilidades da vida moderna.</p>
+        </div>
+    </div>
+</section>
+<section class="values-section">
+    <div class="container">
+        <p class="section-eyebrow">O QUE NOS MOVE</p>
+        <h2>Nossos pilares</h2>
+        <div class="values-grid">
+            <article><span>01</span><h3>Qualidade</h3><p>Selecionar ingredientes e preparar produtos com atenção aos detalhes.</p></article>
+            <article><span>02</span><h3>Tradição</h3><p>Preservar o sabor e o carinho presentes na experiência de uma padaria.</p></article>
+            <article><span>03</span><h3>Praticidade</h3><p>Facilitar a experiência de compra por meio dos pedidos online.</p></article>
+        </div>
+    </div>
+</section>
+<section class="institutional-section container">
+    <p class="section-eyebrow">POR QUE ESCOLHER A PÃO &amp; PROSA</p>
+    <h2>Um cuidado em cada escolha</h2>
+    <div class="differential-grid">
+        <article><h3>Produtos fresquinhos</h3><p>Preparo diário para garantir sabor e qualidade.</p></article>
+        <article><h3>Variedade de produtos</h3><p>Pães, bolos, salgados, doces e bebidas para todos os momentos.</p></article>
+        <article><h3>Atendimento acolhedor</h3><p>Uma experiência simples, próxima e feita com carinho.</p></article>
+        <article><h3>Pedido online</h3><p>Escolha seus favoritos e finalize sem sair de casa.</p></article>
+    </div>
+</section>
+<section class="cta-section">
+    <div class="container cta-inner">
+        <div><p class="section-eyebrow">NOSSOS SABORES</p><h2>Seu próximo momento especial começa aqui.</h2></div>
+        <a class="button button-primary" href="{% url 'produtos:cardapio' %}">Conheça nosso cardápio</a>
+    </div>
+</section>
+{% endblock %}

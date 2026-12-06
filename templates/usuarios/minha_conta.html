@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Minha conta — Pão &amp; Prosa{% endblock %}
+{% block content %}
+<section class="page-heading account-heading">
+    <div class="container"><p class="section-eyebrow">MINHA CONTA</p><h1>Olá, {{ user.first_name|default:user.username }}</h1></div>
+</section>
+<section class="account-section container">
+    <aside class="account-menu">
+        <h2>Minha conta</h2>
+        <a class="active" href="{% url 'usuarios:minha_conta' %}">Dados pessoais</a>
+        <a href="{% url 'pedidos:meus_pedidos' %}">Meus pedidos</a>
+        <a href="{% url 'usuarios:logout' %}">Sair</a>
+    </aside>
+    <div class="account-details">
+        <h2>Dados pessoais</h2>
+        <dl>
+            <div><dt>Nome</dt><dd>{{ user.get_full_name|default:user.username }}</dd></div>
+            <div><dt>E-mail</dt><dd>{{ user.email|default:'Não informado' }}</dd></div>
+            <div><dt>Telefone</dt><dd>{{ perfil.telefone|default:'Não informado' }}</dd></div>
+            <div><dt>Endereço</dt><dd>{{ perfil.endereco|default:'Não informado' }}</dd></div>
+        </dl>
+    </div>
+</section>
+{% endblock %}

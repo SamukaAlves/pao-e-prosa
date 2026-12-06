@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Carrinho — Pão &amp; Prosa{% endblock %}
+{% block content %}
+<section class="page-heading cart-heading">
+    <div class="container">
+        <p class="section-eyebrow">SEU PEDIDO</p>
+        <h1>Seu Carrinho</h1>
+        <p>Confira seus produtos antes de finalizar o pedido.</p>
+    </div>
+</section>
+<section class="cart-section container">
+    {% if cart.items %}
+    <div class="cart-layout">
+        <div class="cart-list">
+            {% for item in cart.items %}
+            <article class="cart-item">
+                <a class="cart-item-image" href="{% url 'produtos:detalhe' item.produto.pk %}">
+                    {% if item.produto.imagem %}<img src="{% static item.produto.imagem %}" alt="{{ item.produto.nome }}">{% else %}<img src="{% static 'img/hero.jpg' %}" alt="{{ item.produto.nome }}">{% endif %}
+                </a>
+                <div class="cart-item-info">
+                    <p class="product-category">{{ item.produto.categoria.nome }}</p>
+                    <h2><a href="{% url 'produtos:detalhe' item.produto.pk %}">{{ item.produto.nome }}</a></h2>
+                    <p class="unit-price">R$ {{ item.produto.preco|floatformat:2 }} cada</p>
+                </div>
+                <form class="quantity-form" method="post" action="{% url 'pedidos:alterar_carrinho' item.produto.pk %}">
+                    {% csrf_token %}
+                    <label for="quantity-{{ item.produto.pk }}">Quantidade</label>
+                    <input id="quantity-{{ item.produto.pk }}" type="number" name="quantidade" value="{{ item.quantidade }}" min="1" max="99" onchange="this.form.submit()">
+                </form>
+                <strong class="cart-subtotal">R$ {{ item.subtotal|floatformat:2 }}</strong>
+                <form method="post" action="{% url 'pedidos:remover_carrinho' item.produto.pk %}">
+                    {% csrf_token %}
+                    <button class="remove-button" type="submit">Remover</button>
+                </form>
+            </article>
+            {% endfor %}
+        </div>
+        <aside class="cart-summary">
+            <h2>Resumo do pedido</h2>
+            <dl>
+                <div><dt>Itens ({{ cart.item_count }})</dt><dd>R$ {{ cart.total|floatformat:2 }}</dd></div>
+                <div><dt>Subtotal</dt><dd>R$ {{ cart.total|floatformat:2 }}</dd></div>
+                <div class="summary-total"><dt>Total</dt><dd>R$ {{ cart.total|floatformat:2 }}</dd></div>
+            </dl>
+            <a class="button button-primary checkout-button" href="{% url 'pedidos:checkout' %}">Finalizar pedido</a>
+            <a class="continue-link" href="{% url 'produtos:cardapio' %}">Continuar comprando</a>
+        </aside>
+    </div>
+    {% else %}
+    <div class="empty-cart">
+        <div class="empty-cart-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 11.2A2 2 0 0 0 9.4 16h7.7a2 2 0 0 0 2-1.6L20.4 8H7"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+        </div>
+        <h2>Seu carrinho ainda está vazio.</h2>
+        <p>Que tal descobrir nossas delícias e escolher seus favoritos?</p>
+        <a class="button button-primary" href="{% url 'produtos:cardapio' %}">Explorar cardápio</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
